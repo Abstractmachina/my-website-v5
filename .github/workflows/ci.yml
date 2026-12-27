@@ -55,7 +55,7 @@ jobs:
   e2e:
     name: End-to-End Tests
     needs: unit-and-integration
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Playwright 1.58.2 does not support 26.04
     
     services:
       postgres:
