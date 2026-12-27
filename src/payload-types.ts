@@ -72,6 +72,7 @@ export interface Config {
     expenses: Expense;
     expenseTags: ExpenseTag;
     income: Income;
+    hours: Hour;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -84,6 +85,7 @@ export interface Config {
     expenses: ExpensesSelect<false> | ExpensesSelect<true>;
     expenseTags: ExpenseTagsSelect<false> | ExpenseTagsSelect<true>;
     income: IncomeSelect<false> | IncomeSelect<true>;
+    hours: HoursSelect<false> | HoursSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -246,6 +248,33 @@ export interface Income {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "hours".
+ */
+export interface Hour {
+  id: number;
+  /**
+   * One entry per day, as yyyy-mm-dd.
+   */
+  date: string;
+  blocks?:
+    | {
+        /**
+         * Minutes since midnight, e.g. 540 for 09:00.
+         */
+        start: number;
+        /**
+         * Minutes since midnight, not included. 1440 is the end of the day.
+         */
+        end: number;
+        category: 'PhD' | 'Coding' | 'Reading' | 'Admin';
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -287,6 +316,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'income';
         value: number | Income;
+      } | null)
+    | ({
+        relationTo: 'hours';
+        value: number | Hour;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -408,6 +441,23 @@ export interface IncomeSelect<T extends boolean = true> {
   description?: T;
   date?: T;
   recurring?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "hours_select".
+ */
+export interface HoursSelect<T extends boolean = true> {
+  date?: T;
+  blocks?:
+    | T
+    | {
+        start?: T;
+        end?: T;
+        category?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
 }
