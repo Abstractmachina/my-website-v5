@@ -101,11 +101,10 @@ const Hours: CollectionConfig = {
           },
         },
         {
-          // Keep in step with HOUR_CATEGORIES in my-expense-app.
           name: 'category',
-          type: 'select',
+          type: 'relationship',
+          relationTo: 'hourCategories',
           required: true,
-          options: ['PhD', 'Coding', 'Reading', 'Admin'],
         },
       ],
     },

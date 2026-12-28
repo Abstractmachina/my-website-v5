@@ -73,6 +73,7 @@ export interface Config {
     expenseTags: ExpenseTag;
     income: Income;
     hours: Hour;
+    hourCategories: HourCategory;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -86,6 +87,7 @@ export interface Config {
     expenseTags: ExpenseTagsSelect<false> | ExpenseTagsSelect<true>;
     income: IncomeSelect<false> | IncomeSelect<true>;
     hours: HoursSelect<false> | HoursSelect<true>;
+    hourCategories: HourCategoriesSelect<false> | HourCategoriesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -266,10 +268,32 @@ export interface Hour {
          * Minutes since midnight, not included. 1440 is the end of the day.
          */
         end: number;
-        category: 'PhD' | 'Coding' | 'Reading' | 'Admin';
+        category: number | HourCategory;
         id?: string | null;
       }[]
     | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "hourCategories".
+ */
+export interface HourCategory {
+  id: number;
+  label: string;
+  /**
+   * Hex color, e.g. #3b82f6.
+   */
+  color: string;
+  /**
+   * Lower numbers come first.
+   */
+  order: number;
+  /**
+   * Not offered for new hours. Hours already logged keep it.
+   */
+  archived?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -320,6 +344,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'hours';
         value: number | Hour;
+      } | null)
+    | ({
+        relationTo: 'hourCategories';
+        value: number | HourCategory;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -458,6 +486,18 @@ export interface HoursSelect<T extends boolean = true> {
         category?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "hourCategories_select".
+ */
+export interface HourCategoriesSelect<T extends boolean = true> {
+  label?: T;
+  color?: T;
+  order?: T;
+  archived?: T;
   updatedAt?: T;
   createdAt?: T;
 }

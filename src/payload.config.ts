@@ -10,6 +10,7 @@ import { Media } from './collections/Media'
 import ExpenseTags from './collections/personal/ExpenseTags'
 import Income from './collections/personal/Income'
 import Hours from './collections/personal/Hours'
+import HourCategories from './collections/personal/HourCategories'
 import Budget from './globals/personal/Budget'
 import Expenses from './collections/personal/Expenses'
 
@@ -23,7 +24,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Expenses, ExpenseTags, Income, Hours],
+  collections: [Users, Media, Expenses, ExpenseTags, Income, Hours, HourCategories],
   globals: [
     Budget,
   ],
