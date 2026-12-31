@@ -76,6 +76,7 @@ Required variables (names only; `.env` is gitignored and holds real values; neve
 - Custom admin views are set by file path strings in collection `admin.components` (for example, `/collections/personal/Expenses/_views/ListView`). Payload resolves these through the import map, so the import map must be regenerated when they change.
 
 **Personal domain** (everything under `src/collections/personal/` and `src/globals/personal/`)
+- `ClimbCycles`, `ClimbSessions` and `Climbs` hold the data of the Climbing tab in the taos-log app. The app finds entries by `number`, `date` and `key`, and retries a refused save forever, so check the app before making their validation stricter.
 - `Expenses` uses a custom list view and a custom edit view (`_views/`). Its `category` is a fixed taxonomy from `_types/expenseCategories.ts`. Its `tag` relationship's `filterOptions` limits tags to the selected category.
 - An `afterChange` hook on `expenses` recalculates the usage `count` on the related `expenseTags` document. Changes to this hook affect tag sorting.
 - `Income` is a plain collection. `Budget` is a single global with one number field and a custom edit view.

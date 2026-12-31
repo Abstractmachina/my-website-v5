@@ -11,6 +11,9 @@ import ExpenseTags from './collections/personal/ExpenseTags'
 import Income from './collections/personal/Income'
 import Hours from './collections/personal/Hours'
 import HourCategories from './collections/personal/HourCategories'
+import ClimbCycles from './collections/personal/ClimbCycles'
+import ClimbSessions from './collections/personal/ClimbSessions'
+import Climbs from './collections/personal/Climbs'
 import Budget from './globals/personal/Budget'
 import Expenses from './collections/personal/Expenses'
 
@@ -24,7 +27,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Expenses, ExpenseTags, Income, Hours, HourCategories],
+  collections: [Users, Media, Expenses, ExpenseTags, Income, Hours, HourCategories, ClimbCycles, ClimbSessions, Climbs],
   globals: [
     Budget,
   ],

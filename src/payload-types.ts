@@ -74,6 +74,9 @@ export interface Config {
     income: Income;
     hours: Hour;
     hourCategories: HourCategory;
+    climbCycles: ClimbCycle;
+    climbSessions: ClimbSession;
+    climbs: Climb;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -88,6 +91,9 @@ export interface Config {
     income: IncomeSelect<false> | IncomeSelect<true>;
     hours: HoursSelect<false> | HoursSelect<true>;
     hourCategories: HourCategoriesSelect<false> | HourCategoriesSelect<true>;
+    climbCycles: ClimbCyclesSelect<false> | ClimbCyclesSelect<true>;
+    climbSessions: ClimbSessionsSelect<false> | ClimbSessionsSelect<true>;
+    climbs: ClimbsSelect<false> | ClimbsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -298,6 +304,144 @@ export interface HourCategory {
   createdAt: string;
 }
 /**
+ * Planned in the app.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "climbCycles".
+ */
+export interface ClimbCycle {
+  id: number;
+  number: number;
+  /**
+   * First day, as yyyy-mm-dd.
+   */
+  start: string;
+  rounds: number;
+  /**
+   * One row per day of a round. No type means rest.
+   */
+  roundDays?:
+    | {
+        type?: ('strength' | 'power' | 'powerEndurance' | 'test' | 'free' | 'outdoor') | null;
+        id?: string | null;
+      }[]
+    | null;
+  easyLastRound?: boolean | null;
+  skillFocus: string;
+  /**
+   * The plan of each session type.
+   */
+  exercises?:
+    | {
+        session: 'strength' | 'power' | 'powerEndurance';
+        name: string;
+        sets: number;
+        /**
+         * Per set, e.g. reps or seconds.
+         */
+        amount: number;
+        /**
+         * Negative for assistance.
+         */
+        kg: number;
+        id?: string | null;
+      }[]
+    | null;
+  targets?:
+    | {
+        name: string;
+        perRound: number;
+        id?: string | null;
+      }[]
+    | null;
+  plannedDays?:
+    | {
+        date: string;
+        type: 'strength' | 'power' | 'powerEndurance' | 'test' | 'free' | 'outdoor';
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Logged in the app.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "climbSessions".
+ */
+export interface ClimbSession {
+  id: number;
+  /**
+   * One entry per day, as yyyy-mm-dd.
+   */
+  date: string;
+  type?: ('strength' | 'power' | 'powerEndurance' | 'test' | 'free' | 'outdoor') | null;
+  exercises?:
+    | {
+        name: string;
+        sets?:
+          | {
+              amount: number;
+              kg: number;
+              done?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  fitness?: number | null;
+  comment?: string | null;
+  /**
+   * The skill that was practised, if any.
+   */
+  skillDone?: string | null;
+  finished?: boolean | null;
+  /**
+   * Exercises taken out that day. They do not count as skipped.
+   */
+  removed?:
+    | {
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Outdoor sends and projects.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "climbs".
+ */
+export interface Climb {
+  id: number;
+  /**
+   * Made by the app. For an entry of your own, use anything not used yet.
+   */
+  key: string;
+  name?: string | null;
+  grade: string;
+  angle?: string | null;
+  holdType?: string | null;
+  sent?: boolean | null;
+  /**
+   * Every day it was tried.
+   */
+  days?:
+    | {
+        date?: string | null;
+        sent?: boolean | null;
+        stoppedBy?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -348,6 +492,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'hourCategories';
         value: number | HourCategory;
+      } | null)
+    | ({
+        relationTo: 'climbCycles';
+        value: number | ClimbCycle;
+      } | null)
+    | ({
+        relationTo: 'climbSessions';
+        value: number | ClimbSession;
+      } | null)
+    | ({
+        relationTo: 'climbs';
+        value: number | Climb;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -498,6 +654,105 @@ export interface HourCategoriesSelect<T extends boolean = true> {
   color?: T;
   order?: T;
   archived?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "climbCycles_select".
+ */
+export interface ClimbCyclesSelect<T extends boolean = true> {
+  number?: T;
+  start?: T;
+  rounds?: T;
+  roundDays?:
+    | T
+    | {
+        type?: T;
+        id?: T;
+      };
+  easyLastRound?: T;
+  skillFocus?: T;
+  exercises?:
+    | T
+    | {
+        session?: T;
+        name?: T;
+        sets?: T;
+        amount?: T;
+        kg?: T;
+        id?: T;
+      };
+  targets?:
+    | T
+    | {
+        name?: T;
+        perRound?: T;
+        id?: T;
+      };
+  plannedDays?:
+    | T
+    | {
+        date?: T;
+        type?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "climbSessions_select".
+ */
+export interface ClimbSessionsSelect<T extends boolean = true> {
+  date?: T;
+  type?: T;
+  exercises?:
+    | T
+    | {
+        name?: T;
+        sets?:
+          | T
+          | {
+              amount?: T;
+              kg?: T;
+              done?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  fitness?: T;
+  comment?: T;
+  skillDone?: T;
+  finished?: T;
+  removed?:
+    | T
+    | {
+        name?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "climbs_select".
+ */
+export interface ClimbsSelect<T extends boolean = true> {
+  key?: T;
+  name?: T;
+  grade?: T;
+  angle?: T;
+  holdType?: T;
+  sent?: T;
+  days?:
+    | T
+    | {
+        date?: T;
+        sent?: T;
+        stoppedBy?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
 }
